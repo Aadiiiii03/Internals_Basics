@@ -9,5 +9,6 @@
     },
     "best_mae": 17.275836183953334,
     "best_cv_mae": 15.750739536754944,
-    "parent_run_name": "tuning-gpuforge"
+    "parent_run_name": "tuning-gpuforge",
+    "model_path": "..\\models\\best_tuned_model.pkl"
 }

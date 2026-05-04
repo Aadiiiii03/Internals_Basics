@@ -2,6 +2,7 @@ import os
 import json
 import mlflow
 import mlflow.sklearn
+import joblib
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
@@ -27,6 +28,9 @@ X_train, X_test, y_train, y_test = train_test_split(
 # MLflow Setup
 # -----------------------------
 mlflow.set_experiment("gpuforge-job-completion-min")
+
+models_dir = os.path.join("..", "models")
+os.makedirs(models_dir, exist_ok=True)
 
 results = []
 
@@ -67,15 +71,18 @@ for name, model in models.items():
         mlflow.log_metric("rmse", rmse)
         mlflow.log_metric("r2", r2)
 
-        # Log model
-        mlflow.sklearn.log_model(model, name)
+        # Save model in the repository models folder
+        model_path = os.path.join(models_dir, f"{name}.pkl")
+        joblib.dump(model, model_path)
+        mlflow.log_param("saved_model_path", model_path)
 
         # Save results
         results.append({
             "name": name,
             "mae": mae,
             "rmse": rmse,
-            "r2": r2
+            "r2": r2,
+            "model_path": model_path
         })
 
         # Track best model
@@ -99,4 +106,4 @@ output_path = os.path.join("..", "results", "step1_s1.json")
 with open(output_path, "w") as f:
     json.dump(output, f, indent=4)
 
-print("✅ Task 1 completed. Results saved to step1_s1.json")
+print("Task 1 completed. Results saved to step1_s1.json")

@@ -5,13 +5,15 @@
             "name": "LinearRegression",
             "mae": 11.912446708727341,
             "rmse": 14.92619635030239,
-            "r2": 0.8152440493385599
+            "r2": 0.8152440493385599,
+            "model_path": "..\\models\\LinearRegression.pkl"
         },
         {
             "name": "GradientBoosting",
             "mae": 16.6155362112746,
             "rmse": 23.822888256095148,
-            "r2": 0.5293598630916485
+            "r2": 0.5293598630916485,
+            "model_path": "..\\models\\GradientBoosting.pkl"
         }
     ],
     "best_model": "LinearRegression",

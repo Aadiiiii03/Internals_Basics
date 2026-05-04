@@ -2,6 +2,7 @@ import os
 import json
 import pandas as pd
 import numpy as np
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import GradientBoostingRegressor
@@ -12,6 +13,8 @@ from sklearn.metrics import mean_absolute_error
 # -----------------------------
 train_path = os.path.join("..", "data", "training_data.csv")
 new_path = os.path.join("..", "data", "new_data.csv")
+models_dir = os.path.join("..", "models")
+os.makedirs(models_dir, exist_ok=True)
 
 df_train = pd.read_csv(train_path)
 df_new = pd.read_csv(new_path)
@@ -75,6 +78,9 @@ retrained_model = GradientBoostingRegressor(
 
 retrained_model.fit(X_combined, y_combined)
 
+retrained_model_path = os.path.join(models_dir, "retrained_model.pkl")
+joblib.dump(retrained_model, retrained_model_path)
+
 # Evaluate on SAME test set
 retrained_pred = retrained_model.predict(X_test)
 retrained_mae = mean_absolute_error(y_test, retrained_pred)
@@ -101,7 +107,8 @@ output = {
     "improvement": improvement,
     "min_improvement_threshold": 0,
     "action": action,
-    "comparison_metric": "mae"
+    "comparison_metric": "mae",
+    "model_path": retrained_model_path
 }
 
 output_path = os.path.join("..", "results", "step4_s8.json")
@@ -109,4 +116,4 @@ output_path = os.path.join("..", "results", "step4_s8.json")
 with open(output_path, "w") as f:
     json.dump(output, f, indent=4)
 
-print("✅ Task 4 completed. Retraining decision saved.")
+print("Task 4 completed. Retraining decision saved.")

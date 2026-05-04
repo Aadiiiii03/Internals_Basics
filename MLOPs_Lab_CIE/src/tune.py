@@ -3,6 +3,7 @@ import json
 import random
 import mlflow
 import mlflow.sklearn
+import joblib
 import pandas as pd
 import numpy as np
 
@@ -27,6 +28,9 @@ X_train, X_test, y_train, y_test = train_test_split(
 # MLflow Setup
 # -----------------------------
 mlflow.set_experiment("gpuforge-job-completion-min")
+
+models_dir = os.path.join("..", "models")
+os.makedirs(models_dir, exist_ok=True)
 
 # -----------------------------
 # Parameter Grid
@@ -116,6 +120,9 @@ y_pred = best_model.predict(X_test)
 
 final_mae = mean_absolute_error(y_test, y_pred)
 
+best_model_path = os.path.join(models_dir, "best_tuned_model.pkl")
+joblib.dump(best_model, best_model_path)
+
 # -----------------------------
 # Save JSON Output
 # -----------------------------
@@ -126,7 +133,8 @@ output = {
     "best_params": best_params,
     "best_mae": final_mae,
     "best_cv_mae": best_mae,
-    "parent_run_name": "tuning-gpuforge"
+    "parent_run_name": "tuning-gpuforge",
+    "model_path": best_model_path
 }
 
 output_path = os.path.join("..", "results", "step2_s2.json")
@@ -134,4 +142,4 @@ output_path = os.path.join("..", "results", "step2_s2.json")
 with open(output_path, "w") as f:
     json.dump(output, f, indent=4)
 
-print("✅ Task 2 completed. Results saved to step2_s2.json")
+print("Task 2 completed. Results saved to step2_s2.json")

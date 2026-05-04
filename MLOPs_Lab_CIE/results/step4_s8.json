@@ -7,5 +7,6 @@
     "improvement": 16.26768311721613,
     "min_improvement_threshold": 0,
     "action": "promoted",
-    "comparison_metric": "mae"
+    "comparison_metric": "mae",
+    "model_path": "..\\models\\retrained_model.pkl"
 }
