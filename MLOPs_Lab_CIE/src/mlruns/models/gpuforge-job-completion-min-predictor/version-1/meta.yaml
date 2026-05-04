@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1777867339975
+current_stage: None
+description: null
+last_updated_timestamp: 1777867339975
+name: gpuforge-job-completion-min-predictor
+run_id: e0aefbc4efa448759806ffd5634c00ad
+run_link: null
+source: file:///C:/Coding/college/MLOPs_Lab_CIE/src/mlruns/172611730384276063/e0aefbc4efa448759806ffd5634c00ad/artifacts/model
+status: READY
+status_message: null
+storage_location: file:///C:/Coding/college/MLOPs_Lab_CIE/src/mlruns/172611730384276063/e0aefbc4efa448759806ffd5634c00ad/artifacts/model
+user_id: null
+version: 1

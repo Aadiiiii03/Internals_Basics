@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Coding/college/MLOPs_Lab_CIE/src/mlruns/172611730384276063/a2d78aecafe64a58b75e2e7cf44b73b5/artifacts
+end_time: 1777867145646
+entry_point_name: ''
+experiment_id: '172611730384276063'
+lifecycle_stage: active
+run_id: a2d78aecafe64a58b75e2e7cf44b73b5
+run_name: trial_6
+run_uuid: a2d78aecafe64a58b75e2e7cf44b73b5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1777867145291
+status: 3
+tags: []
+user_id: Aditya kumar singh

@@ -1,0 +1,7 @@
+{
+    "registered_model_name": "gpuforge-job-completion-min-predictor",
+    "version": 1,
+    "run_id": "e0aefbc4efa448759806ffd5634c00ad",
+    "source_metric": "mae",
+    "source_metric_value": 17.275836183953334
+}

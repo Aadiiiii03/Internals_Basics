@@ -1,0 +1,20 @@
+{
+    "experiment_name": "gpuforge-job-completion-min",
+    "models": [
+        {
+            "name": "LinearRegression",
+            "mae": 11.912446708727341,
+            "rmse": 14.92619635030239,
+            "r2": 0.8152440493385599
+        },
+        {
+            "name": "GradientBoosting",
+            "mae": 16.6155362112746,
+            "rmse": 23.822888256095148,
+            "r2": 0.5293598630916485
+        }
+    ],
+    "best_model": "LinearRegression",
+    "best_metric_name": "mae",
+    "best_metric_value": 11.912446708727341
+}
